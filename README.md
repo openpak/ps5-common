@@ -16,6 +16,7 @@ OpenPak's PlayStation 5 Common Library.
 | `config` | environment configuration of every ps5 service (`PS5_*`) |
 | `httpx` | JSON read/write helpers, request logger, PSN-shaped error body, `Mux()` with `/healthz` |
 | `oauth` | HMAC-signed bearer token (account id, online id, scopes, expiry): Sign/Verify and the `Require` middleware |
+| `pgdb` | `Open` (small pgx pool, refuses an empty URL) and `Migrate` (idempotent DDL under an advisory lock) |
 | `accountcore` | client of the OpenPak account core (gRPC, stdlib only), the `Core` interface, an in-memory implementation and the `NotConfigured` stub |
 | `ids` | account ids (64-bit decimal strings), online id rules (3 to 16 characters), npId helpers |
 

@@ -4,7 +4,7 @@
 # Usage: tools/smoke.sh   (binaries and logs go to internal protocol notes, or $SMOKE_DIR)
 # ponytail: local end-to-end smoke across the five ps5 services with in-memory cores; no router, direct ports.
 set -u
-export PS5_TOKEN_KEY=0123456789abcdef0123456789abcdef PS5_LOG_LEVEL=warn PS5_TROPHY_INTERNAL_KEY=internal
+export PS5_DEV_MEMORY=1 PS5_TOKEN_KEY=0123456789abcdef0123456789abcdef PS5_LOG_LEVEL=warn PS5_TROPHY_INTERNAL_KEY=internal
 INFRA=$(cd "$(dirname "$0")/../.." && pwd); D=${SMOKE_DIR:-$INFRA/../../../internal protocol notes}; mkdir -p "$D/bin" "$D/sets"; cp "$INFRA/ps5-trophy/sets/example.json" "$D/sets/"
 for s in ps5-auth ps5-profile ps5-friends ps5-trophy ps5-messaging; do (cd "$INFRA/$s" && GOWORK=off go build -o "$D/bin/$s" ./cmd/$s) || exit 1; done
 PS5_ADDR=:18081 PS5_DEV_ACCOUNT=dev@openpak.org:secret:1234567890123456:devplayer "$D/bin/ps5-auth" >"$D/auth.log" 2>&1 & 

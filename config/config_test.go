@@ -35,3 +35,12 @@ func TestRejects(t *testing.T) {
 		}
 	}
 }
+
+func TestDevMemory(t *testing.T) {
+	if DevMemory(env(nil)) || DevMemory(env(map[string]string{"PS5_DEV_MEMORY": "0"})) {
+		t.Fatal("dev memory on by default")
+	}
+	if !DevMemory(env(map[string]string{"PS5_DEV_MEMORY": "1"})) {
+		t.Fatal("PS5_DEV_MEMORY=1 ignored")
+	}
+}
