@@ -39,3 +39,7 @@ Each service uses `replace github.com/openpak/ps5-common => ../ps5-common` and c
 ## Licence
 
 AGPL-3.0-only. See [LICENSE](LICENSE).
+
+## Smoke
+
+`tools/smoke.sh` builds ps5-auth, ps5-profile, ps5-friends, ps5-trophy and ps5-messaging from the sibling checkouts, starts them with in-memory cores and drives one account through sign-in, profile, friends, presence, trophies and messaging. Every step must print `[200]` or `[204]`.
