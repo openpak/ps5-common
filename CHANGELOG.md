@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.3.0 (2026-11-29)
+
+- `accountcore`: added `SocialCore` (all 11 `Social` RPCs), `SessionsCore` (`RegisterSession`/`Heartbeat`/`ExpireSession`/`GetPresence`), `ResolveCoreAccount`, `ProjectPSNAccount`, and `ids.IsUUID` for core-backed PS5 adapters (`openpak/prds#54`).
+
 ## v0.2.0 (2026-11-04)
 
 - New `erase` package (card #120): `Handler` serves `DELETE /internal/accounts/{account_id}/data` (bearer `ACCOUNT_ERASE_KEY`, 503 when unset,

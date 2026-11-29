@@ -43,3 +43,16 @@ func TestNpID(t *testing.T) {
 		}
 	}
 }
+
+func TestIsUUID(t *testing.T) {
+	for _, s := range []string{"550e8400-e29b-41d4-a716-446655440000", "550E8400-E29B-41D4-A716-446655440000"} {
+		if !IsUUID(s) {
+			t.Fatalf("rejected %q", s)
+		}
+	}
+	for _, s := range []string{"", "123456", "550e8400-e29b-41d4-a716-44665544000", "550e8400xe29b-41d4-a716-446655440000", "550e8400-e29b-41d4-a716-44665544000g"} {
+		if IsUUID(s) {
+			t.Fatalf("accepted %q", s)
+		}
+	}
+}
